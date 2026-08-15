@@ -1,0 +1,234 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    font-family: Arial, sans-serif;
+}
+
+/* GAME */
+
+.game {
+    width: 1000px;
+    height: 500px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        #63c7f5 0%,
+        #bcecff 75%,
+        #65a93b 75%
+    );
+    border-bottom: 60px solid #4b8f29;
+    border-radius: 12px;
+    box-shadow:
+        0 0 30px rgba(80, 180, 255, 0.25),
+        0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+/* SCORE */
+
+.score {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 10px 16px;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
+    color: #222;
+    font-size: 22px;
+    font-weight: bold;
+    z-index: 5;
+}
+
+/* MARIO */
+
+.mario {
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    left: 50px;
+    bottom: 0;
+    z-index: 3;
+}
+
+.mario img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+/* OBSTACLE */
+
+.obstacle {
+    width: 40px;
+    height: 70px;
+    position: absolute;
+    left: 1000px;
+    bottom: 0;
+    background: linear-gradient(
+        to right,
+        #633000,
+        #a0522d,
+        #633000
+    );
+    border-radius: 8px 8px 0 0;
+    box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.2);
+    z-index: 2;
+}
+
+/* CLOUDS */
+
+.cloud {
+    position: absolute;
+    width: 100px;
+    height: 35px;
+    background: white;
+    border-radius: 50px;
+    opacity: 0.8;
+    z-index: 0;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 45px;
+    height: 45px;
+    left: 15px;
+    bottom: 10px;
+}
+
+.cloud::after {
+    width: 55px;
+    height: 55px;
+    right: 10px;
+    bottom: 5px;
+}
+
+.cloud1 {
+    top: 50px;
+    left: 100%;
+    animation: cloudMove 12s linear infinite;
+}
+
+.cloud2 {
+    top: 120px;
+    left: 100%;
+    animation: cloudMove 18s linear infinite;
+}
+
+.cloud3 {
+    top: 80px;
+    left: 100%;
+    animation: cloudMove 15s linear infinite;
+}
+
+@keyframes cloudMove {
+    from {
+        left: 100%;
+    }
+
+    to {
+        left: -150px;
+    }
+}
+
+/* TREES */
+
+.tree {
+    position: absolute;
+    bottom: 0;
+    font-size: 70px;
+    z-index: 1;
+}
+
+.tree1 {
+    left: 100%;
+    animation: treeMove 8s linear infinite;
+}
+
+.tree2 {
+    left: 100%;
+    animation: treeMove 12s linear infinite;
+    animation-delay: 4s;
+}
+
+@keyframes treeMove {
+    from {
+        left: 100%;
+    }
+
+    to {
+        left: -100px;
+    }
+}
+
+/* GAME OVER */
+
+.game-over {
+    position: absolute;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-color: rgba(0, 0, 0, 0.75);
+    color: white;
+    z-index: 10;
+}
+
+.game-over h1 {
+    margin-bottom: 15px;
+    font-size: 52px;
+    letter-spacing: 3px;
+}
+
+.game-over p {
+    margin: 5px;
+    font-size: 22px;
+}
+
+/* BUTTON */
+
+.game-over button {
+    margin-top: 25px;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ffcc00;
+    color: #222;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.game-over button:hover {
+    transform: scale(1.05);
+    background-color: #ffd633;
+}
+
+.game-over button:active {
+    transform: scale(0.95);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .game {
+        width: 95vw;
+    }
+}
